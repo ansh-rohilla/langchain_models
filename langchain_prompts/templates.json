@@ -1,0 +1,9 @@
+{
+  "_type": "prompt",
+  "input_variables": [
+    "paper_input",
+    "style_input",
+    "length_input"
+  ],
+  "template": "You are an AI research assistant. Explain the research paper \"{paper_input}\" in a {style_input} style. The explanation should be {length_input}. Include the main idea, key contributions, and applications."
+}

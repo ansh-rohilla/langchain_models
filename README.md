@@ -1,63 +1,69 @@
-# LangChain Models
+# LangChain Learning Projects
 
-Small, focused Python examples for learning how to use LangChain with Google Gemini models, chat models, and embedding-based document similarity.
+This repository contains small, focused LangChain examples split into two sections:
 
-## What Is Inside
+- `langchain_models/` - examples for LLMs, chat models, embeddings, and document similarity.
+- `langchain_prompts/` - examples for prompt templates, chat history, message placeholders, and a Streamlit prompt UI.
 
-This repository is organized as a set of runnable learning scripts:
+## Project Structure
 
 ```text
-1.LLMs/
-  1_llm_demo.py                 Basic Google Gemini LLM invocation
+langchain_models/
+  1.LLMs/
+    1_llm_demo.py
+  2.ChatModels/
+    1_chatmodel_google.py
+    2_chatmodel_hf_api.py
+  3.EmbeddedModels/
+    1_embedding_google_query.py
+    2_embedding_google_docs.py
+    3_document_similarity.py
+  README.md
+  test.py
 
-2.ChatModels/
-  1_chatmodel_google.py         Google Gemini chat model example
-  2_chatmodel_hf_api.py         Chat model example using LangChain's chat interface
+langchain_prompts/
+  chat_prompt_template.py
+  chatbot.py
+  message_placeholder.py
+  messages.py
+  prompts_ui.py
+  templates.json
+  chat_history.txt
 
-3.EmbeddedModels/
-  1_embedding_google_query.py   Generate an embedding for a single query
-  2_embedding_google_docs.py    Generate embeddings for multiple documents
-  3_document_similarity.py      Find the most relevant document with cosine similarity
-
-test.py                         Print the installed LangChain version
-requirements.txt                Project dependencies
+requirements.txt
 ```
 
-## Features
+## What You Can Learn
 
-- Google Gemini LLM calls through LangChain
-- Chat model examples with `ChatGoogleGenerativeAI`
-- Google embedding examples with `GoogleGenerativeAIEmbeddings`
-- Document similarity search using embeddings and cosine similarity
-- Environment variable loading with `python-dotenv`
+- Calling Google Gemini models through LangChain
+- Using chat models with system, human, and AI messages
+- Creating prompt templates with dynamic variables
+- Adding message placeholders for chat history
+- Generating query and document embeddings
+- Finding similar documents with cosine similarity
+- Building a simple Streamlit prompt UI
 
 ## Requirements
 
 - Python 3.10 or newer
-- A Google API key for Gemini
+- Google Gemini API key
 
 ## Setup
 
-1. Create and activate a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
 python -m venv venv
 source venv/bin/activate
 ```
 
-On Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-2. Install dependencies:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Create a `.env` file in the project root:
+Create a `.env` file in the project root or inside the folder you are running scripts from:
 
 ```env
 GOOGLE_API_KEY=your_google_api_key_here
@@ -65,33 +71,28 @@ GOOGLE_API_KEY=your_google_api_key_here
 
 ## Running Examples
 
-Run any script directly with Python:
+Run model examples:
 
 ```bash
-python 1.LLMs/1_llm_demo.py
-python 2.ChatModels/1_chatmodel_google.py
-python 3.EmbeddedModels/3_document_similarity.py
+python langchain_models/1.LLMs/1_llm_demo.py
+python langchain_models/3.EmbeddedModels/3_document_similarity.py
 ```
 
-## Document Similarity Example
+Run prompt examples:
 
-The document similarity script:
-
-1. Creates embeddings for a small set of cricket-related documents.
-2. Creates an embedding for a user query.
-3. Compares the query against the documents with cosine similarity.
-4. Prints the most relevant document and similarity score.
-
-Example query:
-
-```text
-who has finishing skills?
+```bash
+python langchain_prompts/chat_prompt_template.py
+python langchain_prompts/message_placeholder.py
 ```
 
-The expected match is the document about MS Dhoni.
+Run the Streamlit UI:
+
+```bash
+streamlit run langchain_prompts/prompts_ui.py
+```
 
 ## Notes
 
-- Do not commit your `.env` file or API keys.
-- The local `venv` folder is intentionally ignored because dependencies can be restored from `requirements.txt`.
-- Some examples make live API calls and require a valid `GOOGLE_API_KEY`.
+- `.env` files are ignored so API keys stay local.
+- `venv/` is ignored because dependencies can be recreated from `requirements.txt`.
+- Some scripts make live model calls and require a valid `GOOGLE_API_KEY`.
