@@ -1,0 +1,40 @@
+{
+    "title": "Product Review",
+    "type": "object",
+    "properties": {
+        "summary": {
+            "type": "string",       
+        "description": "A brief summary of the product review."
+        },
+        "sentiment": {
+            "type": "string",
+            "enum": ["positive", "negative", "neutral"],
+            "description": "The overall sentiment of the review."
+        },
+        "key_themes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Key themes or topics mentioned in the review."
+        },
+        "pros": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "List of positive aspects mentioned in the review."
+        },
+        "cons": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "List of negative aspects mentioned in the review."
+        },
+        "name": {
+            "type": "string",
+            "description": "The name of the reviewer."  
+        }
+    }
+}
