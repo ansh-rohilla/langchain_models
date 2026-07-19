@@ -69,7 +69,7 @@ chain = classifier_chain | branch_chain
 
 # Invoke
 result = chain.invoke({
-    "feedback": "This is a beautiful phone."
+    "feedback": "This is the worst phone."
 })
 
 print(result)
